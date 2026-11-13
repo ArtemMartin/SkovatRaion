@@ -19,7 +19,6 @@ public class D30 extends OS {
                 ", dovRight = " + dovRight +
                 ", dalnMax = " + dalnMax +
                 ", dalnMin = " + dalnMin +
-                ", kolSnaNaRab = " +
-                "" + kolSnaNaRab;
+                ", kolSnaNaRab = " +kolSnaNaRab;
     }
 }

@@ -137,8 +137,14 @@ public class Main {
                     System.out.println("<<< План ОПП на " + formattedDateTime + " >>>");
                     watchTableTask();
                     System.out.println("В скобках за позывным расход на цель!!!");
-                    for (OS os : listOS) {
-                        System.out.println(os.getSistema() + " - '" + os.getName() + "'" + " Расход: " + os.getKolSnaNaRab());
+                    String nameOS;
+                    int rash;
+                    String tipOS;
+                    for (Map.Entry<String, Integer> osRash : getMapOSRashod(mapOSMapTimeExpenditure).entrySet()) {
+                        nameOS = osRash.getKey();
+                        rash = osRash.getValue();
+                        tipOS = getTipOS(nameOS, listOS);
+                        System.out.println(tipOS + "' - " + nameOS + "'" + " Расход: " + rash);
                     }
                     PrintTableCeli.printTable(listZelei.getList());
                     break;
@@ -146,6 +152,37 @@ public class Main {
                     System.exit(0);
             }
         }
+    }
+
+    //получить тип ОС
+    public static String getTipOS(String name, List<OS> listOS) {
+        String tipOS;
+        for (OS os : listOS) {
+            if (name.equals(os.getName())) {
+                tipOS = os.getSistema();
+                return tipOS;
+            }
+        }
+        return "Соответствие позывной-система не найдено!!!";
+    }
+
+
+    //получаем реальный расход бк
+    public static Map<String, Integer> getMapOSRashod(Map<String, Map<String, ZelRash>> mapOSMapTimeExpenditure) {
+        Map<String, Integer> mapOSRashod = new LinkedHashMap<>();
+        String nameOS;
+        int limit = 0;
+        Map<String, ZelRash> mapTimZelRash;
+        for (Map.Entry<String, Map<String, ZelRash>> osMapTimRash : mapOSMapTimeExpenditure.entrySet()) {
+            nameOS = osMapTimRash.getKey();
+            mapTimZelRash = osMapTimRash.getValue();
+            for (Map.Entry<String, ZelRash> timZelRash : mapTimZelRash.entrySet()) {
+                limit += timZelRash.getValue().getRash();
+            }
+            mapOSRashod.put(nameOS, limit);
+            limit = 0;
+        }
+        return mapOSRashod;
     }
 
     //показать план ОПП
@@ -201,10 +238,10 @@ public class Main {
             scanner.nextLine();
             if (vvod2 == 0) {
                 list.add(new D30());
-            }else if (vvod2 == 1){
+            } else if (vvod2 == 1) {
                 System.out.println("При вводе позывного через пробел добавить тип снаряда(ОФ или кас)");
                 list.add(new Kozerog());
-            }else if (vvod2 == 2){
+            } else if (vvod2 == 2) {
                 list.add(new _2B11());
             }
             System.out.print("Продолжить - 1, нет - 0: ");
