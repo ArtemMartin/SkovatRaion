@@ -25,7 +25,7 @@ public class Main {
             System.out.println("0 - Создать список целей     1 - Создать список огневых средств");
             System.out.println("2 - Создать список задач     3 - Посмотреть список целей");
             System.out.println("4 - Посмотреть список ОП     5 - Показать план ОПП");
-            System.out.println("9 - EXIT");
+            System.out.println("6 - Записать xlsx            9 - EXIT");
             System.out.println("---------------------------------------------------------------");
             int v;
             int sk;
@@ -144,9 +144,13 @@ public class Main {
                         nameOS = osRash.getKey();
                         rash = osRash.getValue();
                         tipOS = getTipOS(nameOS, listOS);
-                        System.out.println(tipOS + "' - " + nameOS + "'" + " Расход: " + rash);
+                        System.out.println(tipOS + " - '" + nameOS + "'" + " Расход: " + rash);
                     }
                     PrintTableCeli.printTable(listZelei.getList());
+                    break;
+                case 6:
+                    System.out.println("---Записать xlsx---");
+                    ExcelExample.generateExcel();
                     break;
                 case 9:
                     System.exit(0);
@@ -186,7 +190,7 @@ public class Main {
     }
 
     //показать план ОПП
-    private static void watchTableTask() {
+    static void watchTableTask() {
         String name;
         String zel;
         LocalTime time;
