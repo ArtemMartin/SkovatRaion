@@ -26,7 +26,7 @@ public class ManagerOSZeli {
                 ogz = OGZ(listO.x, listO.y, zel.getX(), zel.getY());
                 dct = ogz[0];
                 ygct = ogz[1];
-                if (proverkaSootvetstvia(dct, ygct, listO.dalnMax, listO.dovLeft, listO.dovRight, listO.ON)) {
+                if (proverkaSootvetstvia(dct, ygct, listO.dalnMax, listO.dalnMin, listO.dovLeft, listO.dovRight, listO.ON)) {
                     list.add(zel.getName());
                 }
             }
@@ -39,11 +39,11 @@ public class ManagerOSZeli {
         return mapOSZeli;
     }
 
-    public boolean proverkaSootvetstvia(double dc, double ygolc, double dalOP, double dovLeft, double dovRight, double OH) {
+    public boolean proverkaSootvetstvia(double dc, double ygolc, double dalOPMax, double dalOPMin, double dovLeft, double dovRight, double OH) {
         boolean propyskPoDal;
         boolean propyskPoYgly;
 
-        propyskPoDal = dc < dalOP;
+        propyskPoDal = dc < dalOPMax && dc > dalOPMin;
 
         double ygolLeft = OH - dovLeft;
         double ygolRight = OH + dovRight;
